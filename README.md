@@ -2,6 +2,8 @@
 
 Classify a news article as **Fox News** or **NBC News** from the headline part of its URL.
 
+**Group ID: `195876`**. Use this exact ID on every leaderboard submission and on Gradescope.
+
 ## Layout
 - `baseline/`: course-provided baseline (`model.py`, `preprocess.py`, `train_baseline.py`)
 - `templates/`: course-provided submission templates
