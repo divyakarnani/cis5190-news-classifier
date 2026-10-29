@@ -1,0 +1,10 @@
+# Model weights: share via Drive / Hugging Face, not git
+*.pt
+*.pth
+# Large scraped data goes to the Hugging Face Dataset
+data/scraped/
+__pycache__/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
