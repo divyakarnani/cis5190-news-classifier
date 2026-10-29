@@ -5,18 +5,16 @@ Classify a news article as **Fox News** or **NBC News** from the headline part o
 **Group ID: `195876`**. Use this exact ID on every leaderboard submission and on Gradescope.
 
 ## Layout
-- `baseline/`: course-provided baseline (`model.py`, `preprocess.py`, `train_baseline.py`)
-- `templates/`: course-provided submission templates
+This repo is the course's "Proj B Template" folder exactly as provided (plus this README):
+- `tested baseline/`: baseline `model.py`, `preprocess.py`, `train_baseline.py`, and trained `model.pt`
+- `model_template.py`, `preprocess_template.py`: submission templates
 - `eval_project_b.py`: local evaluator that mimics the leaderboard backend
-- `data/url_train.csv`: 4,800 starter links
-
-Baseline weights (`model.pt`, ~25MB) are not in git. Get them from the course
-"Proj B Template" Drive folder (`tested baseline/model.pt`) and put them in `baseline/`.
+- `url_train.csv`: 4,800 starter links
 
 ## Run the local evaluator
 ```bash
-python eval_project_b.py --model baseline/model.py --preprocess baseline/preprocess.py \
-  --csv data/url_train.csv --weights baseline/model.pt
+python eval_project_b.py --model "tested baseline/model.py" --preprocess "tested baseline/preprocess.py" \
+  --csv url_train.csv --weights "tested baseline/model.pt"
 ```
 
 ## Leaderboard contract (Hugging Face)
