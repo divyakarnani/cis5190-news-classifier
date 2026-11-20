@@ -1,0 +1,6 @@
+.venv/
+.DS_Store
+distilbert/hf_ckpt/
+__pycache__/
+*.log
+distilbert/model.pt

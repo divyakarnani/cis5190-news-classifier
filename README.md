@@ -26,3 +26,15 @@ python eval_project_b.py --model "tested baseline/model.py" --preprocess "tested
 ## Key dates
 - **Oct 31**: team formation on Gradescope and at least one leaderboard submission
 - **Dec 8**: final model, report, video, code, and Hugging Face dataset link
+
+## Models (branch `models/tfidf-distilbert`)
+Accuracy from `eval_project_b.py` (test.csv = 702 held-out url_train links; the provided baseline weights were trained on all of url_train, so the "fair" baseline below is retrained without val/test rows):
+
+| Model | test.csv | val.csv | val_scraped.csv |
+|---|---|---|---|
+| Baseline (fair, url_train only) | 74.6% | 74.1% | 60.4% |
+| `tfidf_lr/`: hashed TF-IDF (word 1-2 + char 2-5 grams) + logistic regression | 82.1% | 80.6% | 87.2% |
+| `distilbert/`: fine-tuned DistilBERT, torch-only re-implementation | 83.0% | 83.9% | 90.1% |
+
+- `tfidf_lr/`: `train.py` trains in about 2 min on CPU; `model.pt` (17 MB) is included.
+- `distilbert/`: `train.py` fine-tunes with `transformers` (GPU; `sagemaker/` has the job entry point), and `convert.py` turns the checkpoint into `model.pt` for the torch-only `model.py` (the backend has no `transformers`) and checks that predictions match. `model.pt` is 133 MB, over GitHub's limit, so it isn't committed: rebuild it with `convert.py` or ask Divya for the file. `history.json` holds per-quarter-epoch accuracy for the report charts.
